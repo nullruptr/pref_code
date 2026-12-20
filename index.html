@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prefecture Code</title>
+  </head>
+  <body>
+    <script src="./main.js"></script>
+    <button
+      type="button"
+      style="display: block"
+      id="openChildWindowButton"
+      onclick="OpenChildWindow(false)"
+    >
+      Open Child Window
+    </button>
+    <p>
+      Prefecture Code / Name<br />
+      <input type="text" id="pref_input" />
+    </p>
+    <p>
+      Output Format<br />
+      <select id="output_format">
+        <option value="PREFECTURE_CODE_FULL">Prefecture Code (Full-Width)</option>
+        <option value="PREFECTURE_CODE_HALF">Prefecture Code (Half-Width)</option>
+        <option value="KANJI">Kanji</option>
+        <option value="HIRAGANA">Hiragana</option>
+        <option value="KATAKANA_FULL">Full-Width Katakana</option>
+        <option value="KATAKANA_HALF">Half-Width Katakana</option>
+        <option value="ROMAJI">Romaji</option>
+        <option value="CUSTOM">Custom</option>
+      </select>
+      <br />
+      <label><input type="checkbox" id="cb_ken" />県</label>
+    </p>
+    <button type="button" id="btn_template">Custom Template</button>
+    <p id="template_area" style="display: none">
+      <input type="text" id="template" size="40" /><br />
+      <small>
+        {code} {code_full} {kanji} {kanji_ken} {hiragana} {hiragana_ken}<br />
+        {katakana} {katakana_ken} {katakana_half} {katakana_half_ken} {romaji} {romaji_ken}
+      </small>
+    </p>
+
+    <p>
+      <button type="button" id="btn_run">Run</button><br />
+      Result<br />
+      <input type="text" id="result" />
+    </p>
+    <button type="button" onclick="copyResult()">Copy</button>
+    <br />
+  </body>
+</html>
